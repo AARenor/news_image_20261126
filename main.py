@@ -16,6 +16,9 @@ def main() -> None:
     dest_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     dest_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, dest_dir / "entry.png")
+    copied = dest_dir / "entry.png"
+    if copied.stat().st_size != size:
+        raise SystemExit("copied image size does not match the source")
 
 
 if __name__ == "__main__":
